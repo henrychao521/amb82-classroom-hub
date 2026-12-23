@@ -10,7 +10,7 @@
 
 ## 下載
 
-到本頁右側的 **Releases** 下載最新版：
+到 [Releases 頁面](https://github.com/henrychao521/amb82-classroom-hub/releases) 下載最新版：
 
 | 電腦 | 檔案 |
 |---|---|
@@ -107,7 +107,7 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 **This is a test release (0.2.8).** The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
 
-- **Download:** see **Releases**. Windows 10/11 (64-bit) and macOS 11 or later (Apple silicon and Intel).
+- **Download:** see [Releases](https://github.com/henrychao521/amb82-classroom-hub/releases). Windows 10/11 (64-bit) and macOS 11 or later (Apple silicon and Intel).
 - **Install:** the installers are not code-signed. On Windows choose "More info", then "Run anyway". On macOS open System Settings, Privacy & Security, then "Open Anyway". The first run downloads about 1 GB of build tools.
 - **First board:** flash the base program once over a Micro USB cable. Hold UART_DOWNLOAD, press RESET, release UART_DOWNLOAD, flash, then press RESET again. After that, everything is wireless.
 - **Moving a board:** a board remembers one Wi-Fi network and one flash station. In a new place, flash it once over USB from the station there.
