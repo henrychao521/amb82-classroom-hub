@@ -8,7 +8,7 @@
 
 > **目前是測試版。** 我們自己訂的發布前檢查還沒有全部做完，清單在下面「已經驗證與還沒驗證的」。請先在自己的電腦走過一次，再帶進教室。
 >
-> - **0.2.9**（最新）：新介面，只有 USB 線也能看到板子印出的字。新畫面還沒接真的板子從頭走過。
+> - **0.2.10**（最新）：新介面，只有 USB 線也能看到板子印出的字；Windows 安裝檔會一起裝好 USB 驅動程式。這一版還沒接真的板子燒錄過（上一版 0.2.9 接線燒錄成功過兩次）。
 > - **0.2.8**：舊介面，無線燒錄與連續運作都實測過。要求穩的話用這一版。
 
 ## 下載
@@ -68,21 +68,23 @@
 1. **開燒錄站**：點桌面捷徑（Mac 在「應用程式」）。黑色視窗要一直開著，關掉燒錄站就停了。
 2. **選怎麼燒**：瀏覽器會自動打開首頁。先按「積木」或「文字程式」寫程式，再選「USB 線」或「無線 Wi-Fi」。
 
-下面是 0.2.9 的畫面；0.2.8 的按鈕名稱不同，請看安裝後內附的手冊。
+下面是 0.2.9 以後的畫面；0.2.8 的按鈕名稱不同，請看安裝後內附的手冊。
 
 ### 只用 USB 線（沒有 Wi-Fi 也能用）
 
 1. 用 Micro USB 線把板子接到這台電腦，選「USB 線」，按燒錄的按鈕。
 2. 照畫面按板子上的鍵：**按住** UART_DOWNLOAD → **按一下** RESET → 放開 UART_DOWNLOAD。
-3. 等它跑完（約 3～4 分鐘），再**按一下** RESET。約 18 秒後程式開始跑，板子印出的字會顯示在網頁上。
+3. 等它跑完（約 3～4 分鐘；第一次編譯或電腦比較慢時約 5～8 分鐘），再**按一下** RESET。約 18 秒後程式開始跑，板子印出的字會顯示在網頁上。
 
 ### 無線燒錄
 
 1. 選「無線 Wi-Fi」，按「填 Wi-Fi」，填板子要連的 Wi-Fi 名稱與密碼。這組設定只存在這台電腦。
-2. **新板子用線設定一次**：首頁按「老師」，再按「接線設定板子」，照畫面接線、按鍵，約 3～4 分鐘。燒完**再按一下 RESET**，板子才會開機並連上 Wi-Fi。
+2. **新板子用線設定一次**：首頁按「老師」，再按「接線設定板子」，照畫面接線、按鍵，約 3～4 分鐘（第一次編譯或電腦比較慢時約 5～8 分鐘）。燒完**再按一下 RESET**，板子才會開機並連上 Wi-Fi。
 3. **之後都用無線**：學生用瀏覽器開設定頁顯示的網址（或掃 QR 碼），寫程式、選板子、按燒錄。
 
-Windows 找不到序列埠時，先安裝 CH340 驅動程式。
+Windows 的 USB 驅動程式（CH340）從 0.2.10 起由安裝檔一起裝好。還是找不到板子時，換一條可以傳資料的線，或把安裝檔再執行一次。
+
+**為什麼有的電腦燒比較久？** 編譯快慢看燒錄站那台電腦的處理器：同一支範例第一次編譯，比較快的筆電 24 秒，平價筆電將近 5 分鐘；同一種程式再燒一次就快很多。上課前先把要用的範例燒一次，學生就不會遇到最慢的那一次。
 
 完整步驟、上課前檢查、學生連不上時怎麼查，都在安裝後內附的「老師架設手冊」（Windows 在開始功能表「AMB82 燒錄站」裡）。
 
@@ -111,16 +113,17 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 還沒驗證的：
 
-- 0.2.9 的新畫面、從 USB 線讀板子的輸出：用模擬的板子測過，還沒接真的板子試過。
+- 0.2.10 還沒接真的板子燒錄過；燒錄用的程式和 0.2.9 相同。「接線設定板子」的新畫面還沒用真的板子走過。
+- USB 驅動程式：在 Windows 10 上移除舊驅動後裝回成功；還沒在從來沒接過板子的電腦、Windows 11 上試過。
 - Mac 安裝檔還沒有在一台沒裝過的 Mac 上完整走過安裝、接線燒錄、無線燒錄。
-- 接線燒錄用 0.2.8 的離線安裝檔在一台學校電腦上成功過一次（約 3 分鐘）；0.2.9 還沒做。
+- 接線燒錄用 0.2.8 的離線安裝檔在一台學校電腦上成功過一次（約 3 分鐘）；0.2.9 在一台 Windows 11 筆電上成功兩次（約 5 分鐘、約 8 分鐘），也讀得到板子的輸出。
 - 只測過一塊板子、一種鏡頭（JX-F37）。新出貨的板子換了鏡頭型號（K306P），這一版用的板子套件沒有這個選項，鏡頭相關的程式還沒測過。
 - 下載到一半斷網、一般使用者帳號、解除安裝是否清乾淨，這幾項還沒做。
 - 5 GHz Wi-Fi 沒有實測。
 
 ## 內含的第三方軟體
 
-安裝檔裡有 Python 3.12、pyserial、Blockly、TensorFlow.js 與 COCO-SSD，各自的授權檔都在安裝資料夾裡。編譯工具 arduino-cli（GPL-3.0，原始碼 <https://github.com/arduino/arduino-cli>）與 AmebaPro2 板子套件（MIT，<https://github.com/Ameba-AIoT/ameba-arduino-pro2>）不在安裝檔內，安裝時從各自的官方網站下載；Windows 離線包則是把這兩樣原封不動放在一起，授權條款附在裡面。
+Windows 安裝檔裡有 CH340 USB 驅動程式（南京沁恒微電子原廠檔案，未修改，<https://www.wch.cn/downloads/CH341SER_ZIP.html>）。安裝檔裡還有 Python 3.12、pyserial、Blockly、TensorFlow.js 與 COCO-SSD，各自的授權檔都在安裝資料夾裡。編譯工具 arduino-cli（GPL-3.0，原始碼 <https://github.com/arduino/arduino-cli>）與 AmebaPro2 板子套件（MIT，<https://github.com/Ameba-AIoT/ameba-arduino-pro2>）不在安裝檔內，安裝時從各自的官方網站下載；Windows 離線包則是把這兩樣原封不動放在一起，授權條款附在裡面。
 
 這個倉庫只放安裝檔與說明，不含原始碼。
 
@@ -130,7 +133,7 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 **AMB82 Classroom Flash Station** lets a class program AMB82-MINI boards from a web browser. Install it once on the teacher's computer. Students open a web page, write code as text or blocks, and flash their board over Wi-Fi. Nothing is installed on student devices.
 
-**This is a test release.** 0.2.9 has a new interface and shows board output over the USB cable, but its new screens have not been run against a real board yet; 0.2.8 is the better tested one. The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
+**This is a test release.** 0.2.10 has a new interface, shows board output over the USB cable, and its Windows installer also installs the CH340 USB driver. It has not been flashed to a real board yet (0.2.9 flashed one over USB twice); 0.2.8 is the better tested one. The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
 
 - **Download:** see [Releases](https://github.com/henrychao521/amb82-classroom-hub/releases). Windows 10/11 (64-bit) and macOS 11 or later (Apple silicon and Intel).
 - **Install:** the installers are not code-signed. On Windows choose "More info", then "Run anyway". On macOS open System Settings, Privacy & Security, then "Open Anyway". The first run downloads about 1 GB of build tools. If a school network blocks that download on Windows, use the full offline installer `...-Windows-offline.exe` from the same release instead: it already contains the build tools and the board package, so nothing is downloaded during setup. It can be run on top of a half-finished install.
