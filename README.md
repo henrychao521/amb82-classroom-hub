@@ -6,7 +6,10 @@
 學生瀏覽器 ──寫程式──▶ 老師電腦（燒錄站：編譯） ──Wi-Fi──▶ 板子（下載後自動重開）
 ```
 
-> **目前是測試版（0.2.8）。** 我們自己訂的發布前檢查還沒有全部做完，清單在下面「已經驗證與還沒驗證的」。請先在自己的電腦走過一次，再帶進教室。
+> **目前是測試版。** 我們自己訂的發布前檢查還沒有全部做完，清單在下面「已經驗證與還沒驗證的」。請先在自己的電腦走過一次，再帶進教室。
+>
+> - **0.2.9**（最新）：新介面，只有 USB 線也能看到板子印出的字。新畫面還沒接真的板子從頭走過。
+> - **0.2.8**：舊介面，無線燒錄與連續運作都實測過。要求穩的話用這一版。
 
 ## 下載
 
@@ -63,13 +66,21 @@
 ## 第一次使用
 
 1. **開燒錄站**：點桌面捷徑（Mac 在「應用程式」）。黑色視窗要一直開著，關掉燒錄站就停了。
-2. **填 Wi-Fi**：瀏覽器會自動打開設定頁，填板子要連的 Wi-Fi 名稱與密碼。這組設定只存在這台電腦。
-3. **新板子用線燒一次**：
-   - 板子用 Micro USB 線接這台電腦。
-   - 讓板子進下載模式：**按住** UART_DOWNLOAD 鍵 → **按一下** RESET 鍵 → 放開 UART_DOWNLOAD。
-   - 在這台電腦開燒錄站首頁，到「USB 初次燒錄」選序列埠，按「USB 燒錄基礎程式」，約 5 分鐘。
-   - 燒完**再按一下 RESET**，板子才會開機並連上 Wi-Fi。
-4. **之後都用無線**：學生用瀏覽器開設定頁顯示的網址（或掃 QR 碼），寫程式、選板子、按燒錄。
+2. **選怎麼燒**：瀏覽器會自動打開首頁。先按「積木」或「文字程式」寫程式，再選「USB 線」或「無線 Wi-Fi」。
+
+下面是 0.2.9 的畫面；0.2.8 的按鈕名稱不同，請看安裝後內附的手冊。
+
+### 只用 USB 線（沒有 Wi-Fi 也能用）
+
+1. 用 Micro USB 線把板子接到這台電腦，選「USB 線」，按燒錄的按鈕。
+2. 照畫面按板子上的鍵：**按住** UART_DOWNLOAD → **按一下** RESET → 放開 UART_DOWNLOAD。
+3. 等它跑完（約 3～4 分鐘），再**按一下** RESET。約 18 秒後程式開始跑，板子印出的字會顯示在網頁上。
+
+### 無線燒錄
+
+1. 選「無線 Wi-Fi」，按「填 Wi-Fi」，填板子要連的 Wi-Fi 名稱與密碼。這組設定只存在這台電腦。
+2. **新板子用線設定一次**：首頁按「老師」，再按「接線設定板子」，照畫面接線、按鍵，約 3～4 分鐘。燒完**再按一下 RESET**，板子才會開機並連上 Wi-Fi。
+3. **之後都用無線**：學生用瀏覽器開設定頁顯示的網址（或掃 QR 碼），寫程式、選板子、按燒錄。
 
 Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
@@ -80,13 +91,13 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 - **板子只記一組 Wi-Fi。** 把板子從家裡帶到學校（或反過來），它連不上新的 Wi-Fi。要在新地方的燒錄站電腦上填好那裡的 Wi-Fi，再用線重燒一次。
 - **板子只認編譯它的那一台燒錄站。** 換一台電腦當燒錄站，板子也要用線重燒一次。
 - **燒錄站電腦的 IP 位址請固定。** 位址變了，之前燒好的板子就找不到燒錄站。
-- **沒有 Wi-Fi 也能燒。** 在燒錄站那台電腦上，用首頁的「接線燒錄我的程式」，把程式直接用 USB 線燒進板子。
+- **沒有 Wi-Fi 也能燒。** 在燒錄站那台電腦上，選「USB 線」，把程式直接燒進板子。
 - 學校 Wi-Fi 如果開了裝置隔離（裝置之間互相連不到），無線燒錄會找不到板子。請自備一台基地台，或用接線燒錄。
 
 ## 這一版有什麼
 
 - 文字寫程式與積木寫程式；積木頁可以隨時切換去看積木產生的 C++ 程式。
-- 內附 10 個文字範例、14 個積木範例（閃燈、照片網頁、雲台、曝光與白平衡、縮時攝影、看到人就亮燈、跟著人轉等）。
+- 內附 10 個文字範例、15 個積木範例（閃燈、照片網頁、雲台、曝光與白平衡、縮時攝影、看到人就亮燈、跟著人轉等）。
 - 無線燒錄、接線燒錄、閃燈找板子、板子清單。
 - 視覺辨識的模型放在記憶卡；板子連得上燒錄站時，會自己把模型下載到卡片。
 
@@ -100,8 +111,9 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 還沒驗證的：
 
+- 0.2.9 的新畫面、從 USB 線讀板子的輸出：用模擬的板子測過，還沒接真的板子試過。
 - Mac 安裝檔還沒有在一台沒裝過的 Mac 上完整走過安裝、接線燒錄、無線燒錄。
-- Windows 的接線燒錄在這一版的安裝檔上還沒重做（先前的版本實測成功過）。
+- 接線燒錄用 0.2.8 的離線安裝檔在一台學校電腦上成功過一次（約 3 分鐘）；0.2.9 還沒做。
 - 只測過一塊板子、一種鏡頭（JX-F37）。新出貨的板子換了鏡頭型號（K306P），這一版用的板子套件沒有這個選項，鏡頭相關的程式還沒測過。
 - 下載到一半斷網、一般使用者帳號、解除安裝是否清乾淨，這幾項還沒做。
 - 5 GHz Wi-Fi 沒有實測。
@@ -118,7 +130,7 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 **AMB82 Classroom Flash Station** lets a class program AMB82-MINI boards from a web browser. Install it once on the teacher's computer. Students open a web page, write code as text or blocks, and flash their board over Wi-Fi. Nothing is installed on student devices.
 
-**This is a test release (0.2.8).** The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
+**This is a test release.** 0.2.9 has a new interface and shows board output over the USB cable, but its new screens have not been run against a real board yet; 0.2.8 is the better tested one. The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
 
 - **Download:** see [Releases](https://github.com/henrychao521/amb82-classroom-hub/releases). Windows 10/11 (64-bit) and macOS 11 or later (Apple silicon and Intel).
 - **Install:** the installers are not code-signed. On Windows choose "More info", then "Run anyway". On macOS open System Settings, Privacy & Security, then "Open Anyway". The first run downloads about 1 GB of build tools. If a school network blocks that download on Windows, use the full offline installer `...-Windows-offline.exe` from the same release instead: it already contains the build tools and the board package, so nothing is downloaded during setup. It can be run on top of a half-finished install.
