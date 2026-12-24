@@ -16,6 +16,7 @@
 |---|---|
 | Windows 10／11（64 位元） | `AMB82-Flash-Station-版本-Windows.exe` |
 | macOS 11 以上（Apple 晶片、Intel 都可以） | `AMB82-Flash-Station-版本-macOS.pkg` |
+| Windows，而且學校網路擋住安裝時的下載 | 上面的 Windows 安裝檔，再加 `AMB82-Flash-Station-版本-Windows-offline-pack.zip`（離線包，約 330 MB，用法見下面「學校網路擋住下載時」） |
 
 每一版都附 `SHA256SUMS.txt`，可以核對下載的檔案有沒有損壞。
 
@@ -39,6 +40,23 @@
 1. 點兩下安裝檔。出現藍色的「Windows 已保護您的電腦」時，按「**其他資訊**」→「**仍要執行**」，接著按「是」。
 2. 照畫面按「下一步」。中途會開一個黑色視窗下載編譯工具與板子套件，**不要關**，等它自己結束。
 3. 完成後桌面會有「**AMB82 燒錄站**」捷徑。
+
+#### 學校網路擋住下載時（Windows 離線包）
+
+黑色視窗出現「**板子套件安裝失敗**」「安裝沒有完成」，多半是學校網路擋住了編譯工具的下載。改用離線包，就不用在安裝時上網：
+
+1. 用瀏覽器到 [Releases 頁面](https://github.com/henrychao521/amb82-classroom-hub/releases) 下載 `AMB82-Flash-Station-版本-Windows-offline-pack.zip`（約 330 MB）。學校連這個也下載不了的話，在家裡下載好用隨身碟帶去。
+2. 把它解壓縮到燒錄站的安裝資料夾 **`C:\AMBHub`**（安裝時有換位置的話，換成你選的那個資料夾）。兩種做法擇一：
+   - **快的（約半分鐘）**：按開始功能表，輸入 `cmd` 開啟「命令提示字元」，貼上下面這一行再按 Enter，等游標回來就好了：
+
+     ```
+     tar -xf "%USERPROFILE%\Downloads\AMB82-Flash-Station-0.2.8-Windows-offline-pack.zip" -C C:\AMBHub
+     ```
+
+   - **用滑鼠的（約 10～15 分鐘）**：在下載好的檔案上按右鍵 →「**解壓縮全部**」，目的地改成 `C:\AMBHub`，按「解壓縮」；問要不要取代檔案時選「取代」。目的地一定要改，照預設解到「下載」資料夾會因為路徑太長而失敗。
+3. 再點一次桌面的「AMB82 燒錄站」。黑色視窗會顯示「板子套件 4.1.0 已經裝好」，試編一次（約 1 分鐘）後就會開啟燒錄站。
+
+離線包裡是 Arduino 官方的編譯工具 arduino-cli 與 AmebaPro2 板子套件 4.1.0，都是原作者公開發布的檔案，沒有修改；授權條款在壓縮檔的 `licenses` 資料夾。Mac 目前沒有離線包。
 
 ### Mac
 
@@ -95,7 +113,7 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 
 ## 內含的第三方軟體
 
-安裝檔裡有 Python 3.12、pyserial、Blockly、TensorFlow.js 與 COCO-SSD，各自的授權檔都在安裝資料夾裡。編譯工具 arduino-cli 與 AmebaPro2 板子套件不在安裝檔內，安裝時從各自的官方網站下載。
+安裝檔裡有 Python 3.12、pyserial、Blockly、TensorFlow.js 與 COCO-SSD，各自的授權檔都在安裝資料夾裡。編譯工具 arduino-cli（GPL-3.0，原始碼 <https://github.com/arduino/arduino-cli>）與 AmebaPro2 板子套件（MIT，<https://github.com/Ameba-AIoT/ameba-arduino-pro2>）不在安裝檔內，安裝時從各自的官方網站下載；Windows 離線包則是把這兩樣原封不動放在一起，授權條款附在裡面。
 
 這個倉庫只放安裝檔與說明，不含原始碼。
 
@@ -108,6 +126,6 @@ Windows 找不到序列埠時，先安裝 CH340 驅動程式。
 **This is a test release (0.2.8).** The interface is in Traditional Chinese for now. Not everything on our own release checklist has been verified yet; see the list above.
 
 - **Download:** see [Releases](https://github.com/henrychao521/amb82-classroom-hub/releases). Windows 10/11 (64-bit) and macOS 11 or later (Apple silicon and Intel).
-- **Install:** the installers are not code-signed. On Windows choose "More info", then "Run anyway". On macOS open System Settings, Privacy & Security, then "Open Anyway". The first run downloads about 1 GB of build tools.
+- **Install:** the installers are not code-signed. On Windows choose "More info", then "Run anyway". On macOS open System Settings, Privacy & Security, then "Open Anyway". The first run downloads about 1 GB of build tools. If a school network blocks that download on Windows, also get the `...-Windows-offline-pack.zip` from the same release, extract it into `C:\AMBHub` (replace files when asked), then start the station again.
 - **First board:** flash the base program once over a Micro USB cable. Hold UART_DOWNLOAD, press RESET, release UART_DOWNLOAD, flash, then press RESET again. After that, everything is wireless.
 - **Moving a board:** a board remembers one Wi-Fi network and one flash station. In a new place, flash it once over USB from the station there.
